@@ -1,0 +1,15 @@
+/tools/
+/build/
+__pycache__/
+DeBai.docx
+SoDo.png
+*.log
+*.aux
+*.out
+*.tmp
+*.bak
+*.zip
+!25120382_25120375_25120370.zip
+/evidence/Refresh.jpg
+/evidence/Tables.jpg
+/evidence/Addresses.jpg

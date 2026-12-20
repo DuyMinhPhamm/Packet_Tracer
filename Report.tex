@@ -1,0 +1,153 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=19mm,right=19mm,top=21mm,bottom=21mm,headheight=15pt]{geometry}
+\usepackage{fontspec,graphicx,booktabs,array,tabularx,fancyhdr,fancyvrb,xcolor,tikz,hyperref}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{lmmono10-regular.otf}
+\definecolor{ink}{HTML}{14324A}
+\definecolor{sea}{HTML}{00756D}
+\definecolor{mist}{HTML}{E7F4F2}
+\definecolor{amber}{HTML}{92450A}
+\hypersetup{hidelinks,pdftitle={Định tuyến tĩnh, VLSM và phân tích IP/MAC},pdfauthor={Phạm Duy Minh, Lê Vũ Huy Long, Trần Tuấn Kiệt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{4pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.22}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small\sffamily\color{ink}MẠNG MÁY TÍNH\quad / \quad PROJECT 3}
+\fancyhead[R]{\small\sffamily\color{sea}192.168.7.0/24}
+\fancyfoot[L]{\small\sffamily\color{ink}\status}
+\fancyfoot[R]{\small\sffamily\color{ink}Nhóm 7\quad / \quad\thepage}
+\newcommand{\page}[2]{\clearpage{\sffamily\bfseries\color{sea}\small #1\par}
+{\sffamily\bfseries\color{ink}\fontsize{19}{23}\selectfont #2\par}\vspace{1mm}}
+\newcommand{\sub}[1]{\par\vspace{2.5mm}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\cmd}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\boxinfo}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{\color{ink}#1}}\endgroup\par}
+\newcommand{\picturelab}[2]{\par\centering\includegraphics[width=\linewidth,height=94mm,keepaspectratio]{evidence/#1.jpg}\par{\small\color{ink}\textbf{#1}\quad #2\par}\raggedright}
+\input{data.tex}
+\begin{document}
+{\color{sea}\sffamily\bfseries TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN, ĐHQG-HCM\par}
+\vspace{9mm}
+{\sffamily\bfseries\fontsize{26}{32}\selectfont\color{ink}Định tuyến tĩnh và VLSM\\[3pt]Phân tích IP, MAC và TTL\par}
+{\large\sffamily Cisco Packet Tracer\quad / \quad Mạng doanh nghiệp gồm 7 subnet\par}
+\vspace{6mm}
+\boxinfo{\textbf{Xác định khối địa chỉ.} Chữ số cuối của ba MSSV lần lượt là 2, 5 và 0.
+Do đó $XX=2+5+0=7$. Nhóm sử dụng \textbf{192.168.7.0/24} và tên miền \textbf{www.nhom7.lab}.}
+\sub{Thành viên}
+\par\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule MSSV & Họ và tên & Chữ số cuối & Đóng góp\\\midrule
+25120382 & Phạm Duy Minh & 2 & \minh\\
+25120375 & Lê Vũ Huy Long & 5 & \longpc\\
+25120370 & Trần Tuấn Kiệt & 0 & \kiet\\\midrule
+& \textbf{Tổng} & 7 & \textbf{100\%}\\\bottomrule
+\end{tabular*}\par
+\contributionnote
+\sub{Đường đi từ trụ sở đến chi nhánh}
+\begin{center}
+\begin{tikzpicture}[x=.925cm,y=1cm,every node/.style={font=\sffamily\small},
+rt/.style={fill=ink,text=white,rounded corners=3pt,minimum width=1.5cm,minimum height=8mm},
+lan/.style={fill=mist,text=ink,rounded corners=3pt,align=center,minimum width=2.95cm,minimum height=1.1cm}]
+\draw[thick,sea] (1.7,0)--(13.3,0);
+\draw[thick,sea] (1.7,0)--(1.7,-.7)-|(0,-1.8) (1.7,-.7)-|(3.4,-1.8) (7.5,0)--(7.5,-1.8)
+(13.3,0)--(13.3,-.7)-|(11.6,-1.8) (13.3,-.7)-|(15,-1.8);
+\node[rt] at (1.7,0){R1}; \node[rt] at (7.5,0){R2}; \node[rt] at (13.3,0){R3};
+\node[above] at (4.6,0){192.168.7.248/30};\node[above] at (10.4,0){192.168.7.252/30};
+\node[lan] at (0,-1.8){SW1 · Sales\\PC-S1, PC-S2};
+\node[lan] at (3.4,-1.8){SW2 · IT\\PC-IT1};
+\node[lan,minimum width=3.9cm] at (7.5,-1.8){SW5 · Server\\DHCP-DNS, WEB};
+\node[lan] at (11.6,-1.8){SW3 · Marketing\\PC-M1, PC-M2};
+\node[lan] at (15,-1.8){SW4 · HR\\PC-HR1};
+\end{tikzpicture}
+\end{center}
+PC-S1 và PC-M1 thuộc hai LAN khác nhau. Mỗi gói đi từ Sales qua R1, R2 và R3 tới Marketing sẽ được đóng trong bốn frame Ethernet liên tiếp. Hai liên kết giữa router dùng mạng /30 riêng. R2 cũng nối trực tiếp tới LAN chứa hai máy chủ.
+{\statusnote\par}
+
+\page{01 \quad THIẾT KẾ ĐỊA CHỈ}{Chia khối /24 bằng VLSM}
+Với nhu cầu $H$ host, chọn số bit host $h$ nhỏ nhất sao cho $2^h-2\ge H$. Hai địa chỉ dành cho network và broadcast. Prefix bằng $32-h$. Ví dụ, Sales cần 100 host nên /26 chỉ có 62 địa chỉ dùng được. Với /25, Sales có 126 địa chỉ dùng được, kể cả gateway.
+\sub{Kích thước nhỏ nhất của từng mạng}
+\par\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrlrl@{}}
+\toprule Mạng & $H$ & $h$ & Kiểm tra sức chứa & Prefix & Subnet mask\\\midrule
+Sales &100&7&$62<100\le 2^7-2=126$&/25&255.255.255.128\\
+Marketing &50&6&$30<50\le 2^6-2=62$&/26&255.255.255.192\\
+IT &25&5&$14<25\le 2^5-2=30$&/27&255.255.255.224\\
+HR &12&4&$6<12\le 2^4-2=14$&/28&255.255.255.240\\
+Server &5&3&$2<5\le 2^3-2=6$&/29&255.255.255.248\\
+R1--R2 &2&2&$0<2\le 2^2-2=2$&/30&255.255.255.252\\
+R2--R3 &2&2&$0<2\le 2^2-2=2$&/30&255.255.255.252\\\bottomrule
+\end{tabular*}\par
+\sub{Bảng phân bổ IPv4}
+{\small\par\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llllll@{}}
+\toprule Mạng & Network/prefix & Host đầu & Host cuối & Broadcast & Gateway\\\midrule
+Sales &192.168.7.0/25&192.168.7.1&192.168.7.126&192.168.7.127&192.168.7.1\\
+Marketing &192.168.7.128/26&192.168.7.129&192.168.7.190&192.168.7.191&192.168.7.129\\
+IT &192.168.7.192/27&192.168.7.193&192.168.7.222&192.168.7.223&192.168.7.193\\
+HR &192.168.7.224/28&192.168.7.225&192.168.7.238&192.168.7.239&192.168.7.225\\
+Server &192.168.7.240/29&192.168.7.241&192.168.7.246&192.168.7.247&192.168.7.241\\
+R1--R2 &192.168.7.248/30&192.168.7.249&192.168.7.250&192.168.7.251&---\\
+R2--R3 &192.168.7.252/30&192.168.7.253&192.168.7.254&192.168.7.255&---\\\bottomrule
+\end{tabular*}\par}
+\sub{Chứng minh các subnet không giao nhau}
+Kích thước khối giảm dần là 128, 64, 32, 16, 8, 4 và 4. Octet cuối của từng network chia hết cho kích thước tương ứng. Chẳng hạn, $192=6\times32$ và $248=62\times4$.
+
+Mỗi network sau bằng broadcast trước cộng một. Cụ thể, sau 127, 191, 223, 239, 247 và 251 là 128, 192, 224, 240, 248 và 252. Vì vậy, hai khối kề nhau không dùng chung địa chỉ. Các khối đã xếp tăng dần nên tính chất này đúng với mọi cặp.
+\boxinfo{\textbf{Kiểm tra toàn khối.} $128+64+32+16+8+4+4=256$. Toàn bộ /24 đã được phân bổ. Còn địa chỉ host trống trong từng LAN nhưng không còn khối độc lập để cấp thêm subnet.}
+
+\page{01 \quad SƠ ĐỒ LOGIC}{Thiết bị và cách đấu nối}
+Mỗi Cisco 2811 có hai cổng FastEthernet tích hợp. Khi tắt nguồn, gắn một NM-1FE-TX vào khe NM rồi bật nguồn để có thêm Fa1/0. Năm switch Cisco 2960 dùng cấu hình mặc định, chỉ đổi hostname. Không chia VLAN và không dùng cổng serial hay GigabitEthernet.
+\sub{Chín cổng router}
+\par\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllll@{}}
+\toprule Router & Cổng & IP/prefix & Đầu bên kia & Mạng\\\midrule
+R1 & Fa0/0 & 192.168.7.1/25 & SW1 Fa0/24 & Sales\\
+R1 & Fa1/0 & 192.168.7.193/27 & SW2 Fa0/24 & IT\\
+R1 & Fa0/1 & 192.168.7.249/30 & R2 Fa0/0 & R1--R2\\\midrule
+R2 & Fa0/0 & 192.168.7.250/30 & R1 Fa0/1 & R1--R2\\
+R2 & Fa0/1 & 192.168.7.253/30 & R3 Fa0/1 & R2--R3\\
+R2 & Fa1/0 & 192.168.7.241/29 & SW5 Fa0/24 & Server\\\midrule
+R3 & Fa0/1 & 192.168.7.254/30 & R2 Fa0/1 & R2--R3\\
+R3 & Fa0/0 & 192.168.7.129/26 & SW3 Fa0/24 & Marketing\\
+R3 & Fa1/0 & 192.168.7.225/28 & SW4 Fa0/24 & HR\\\bottomrule
+\end{tabular*}\par
+\sub{Tám thiết bị đầu cuối}
+Cả tám thiết bị nối bằng Fa0. Cáp thẳng dùng cho tám đường xuống thiết bị và năm đường lên router. Hai đường nối trực tiếp giữa router dùng cáp chéo. Trên mỗi /30, router mang số nhỏ hơn nhận IP thấp hơn.
+\par\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule Switch & Mạng & Fa0/1 & Fa0/2\\\midrule
+SW1 & Sales & PC-S1 & PC-S2\\
+SW2 & IT & PC-IT1 & ---\\
+SW3 & Marketing & PC-M1 & PC-M2\\
+SW4 & HR & PC-HR1 & ---\\
+SW5 & Server & DHCP-DNS & WEB\\\bottomrule
+\end{tabular*}\par
+\sub{Miền quảng bá và vai trò của gateway}
+Mỗi LAN có một switch và một cổng router riêng. SW1 chuyển tiếp ARP Request từ PC-S1 tới các cổng còn lại trong LAN Sales. R1 không chuyển frame quảng bá này sang IT hay sang đường R1--R2. Vì vậy, PC-S1 phải gửi frame tới gateway nếu đích nằm ngoài Sales. Cùng nguyên tắc đó giải thích tại sao DHCP tập trung cần relay trên cả bốn LAN người dùng.
+\boxinfo{\textbf{Nhãn trên sơ đồ.} Tên thiết bị và số cổng xác định hai đầu mỗi liên kết. Địa chỉ PC ở sơ đồ cuối phải khớp với lease DHCP, còn các cổng router và hai máy chủ giữ nguyên IP tĩnh.}
+
+\input{topology.tex}
+\page{02 \quad CẤU HÌNH}{Địa chỉ tĩnh và kiểm tra kết nối}
+\sub{Địa chỉ trước khi bật DHCP}
+Trong Desktop, mục IP Configuration của mỗi PC dùng Static để kiểm tra định tuyến. PC đầu tiên lấy network cộng 10, PC thứ hai cộng 11. Hai máy chủ giữ IP tĩnh suốt bài. Cả tám thiết bị dùng DNS \textbf{192.168.7.242}.
+\par\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllll@{}}
+\toprule Thiết bị & Mạng & IPv4 & Subnet mask & Gateway\\\midrule
+PC-S1 & Sales & 192.168.7.10 & 255.255.255.128 & 192.168.7.1\\
+PC-S2 & Sales & 192.168.7.11 & 255.255.255.128 & 192.168.7.1\\
+PC-IT1 & IT & 192.168.7.202 & 255.255.255.224 & 192.168.7.193\\
+PC-M1 & Marketing & 192.168.7.138 & 255.255.255.192 & 192.168.7.129\\
+PC-M2 & Marketing & 192.168.7.139 & 255.255.255.192 & 192.168.7.129\\
+PC-HR1 & HR & 192.168.7.234 & 255.255.255.240 & 192.168.7.225\\\midrule
+DHCP-DNS & Server & 192.168.7.242 & 255.255.255.248 & 192.168.7.241\\
+WEB & Server & 192.168.7.243 & 255.255.255.248 & 192.168.7.241\\\bottomrule
+\end{tabular*}\par
+\sub{Đường đi và đường về}
+Ví dụ, để đến 192.168.7.138, PC-S1 gửi frame tới gateway 192.168.7.1. R1 chọn tuyến /26 qua 192.168.7.250. R2 tra cùng prefix rồi chuyển tới 192.168.7.254. R3 có mạng Marketing nối trực tiếp qua Fa0/0. Khi trả lời 192.168.7.10, R3 đi qua 192.168.7.253, R2 đi qua 192.168.7.249 và R1 chuyển gói vào Sales.
+\sub{Ma trận ping theo đề}
+\pingtable
+Dấu gạch ngang chỉ ô đề loại khỏi bảng. Nhóm đã kiểm tra từ mỗi PC tới năm PC khác và hai máy chủ, tức $6\times7=42$ hướng. Cả 42 hướng đều nhận được Echo Reply. Ảnh PingStatic và PingDHCP ghi số phản hồi cho từng đích.
+\sub{Lệnh trên switch và kiểm tra router}
+Ví dụ trên SW1, lần lượt chạy \cmd{enable}, \cmd{configure terminal}, \cmd{hostname SW1}, \cmd{end} và \cmd{write memory}. Các switch còn lại thay tên tương ứng. Mỗi router cần ba cổng \cmd{up/up} trong \cmd{show ip interface brief}. Lệnh \cmd{show ip route} phải cho thấy ba mạng C và bốn mạng S. Các dòng L /32 nếu có chỉ biểu diễn địa chỉ cục bộ.
+
+\input{routing.tex}
+\input{analysis.tex}
+\end{document}
+

@@ -1,0 +1,55 @@
+\page{02 \quad CẤU HÌNH IOS}{Router biên tại trụ sở và chi nhánh}
+R1 và R3 chuyển gói tới các mạng ở xa qua R2. Hai cổng nối LAN trên mỗi router còn làm nhiệm vụ chuyển tiếp DHCP. Các lệnh dưới đây dành cho router đã lắp module và khởi động xong.
+\sub{R1 \quad Sales và IT}
+\VerbatimInput[fontsize=\small]{setup/R1.ios}
+\sub{R3 \quad Marketing và HR}
+\VerbatimInput[fontsize=\small]{setup/R3.ios}
+\page{02 \quad CẤU HÌNH IOS}{Router trung tâm và các tuyến tĩnh}
+\sub{R2 \quad Phòng máy chủ}
+\VerbatimInput[fontsize=\small]{setup/R2.ios}
+R2 nối trực tiếp cả hai đường /30 và LAN Server. Mọi đích trong Sales hoặc IT nằm sau R1. Tương tự, R3 chuyển tiếp tới Marketing và HR. Không đặt default route và không bật giao thức định tuyến động. Sau cấu hình, lệnh \cmd{copy running-config startup-config} lưu trạng thái đang chạy, tương đương \cmd{write memory} ở trên.
+\sub{Câu 1 \quad Vì sao mỗi router cần bốn tuyến?}
+Mỗi router có $7-3=4$ mạng ở xa. R1 đi tới PC-M1 qua tuyến 192.168.7.128/26 nhưng IP 192.168.7.254 của R3 nằm ngoài /26 đó. Nếu thiếu 192.168.7.252/30 trên R1, gói ping từ PC-S1 tới 192.168.7.254 sẽ không khớp tuyến nào. Chính R1 phải loại gói dù PC-M1 vẫn có thể truy cập được. Ảnh Missing ghi 4 lần báo đích không đến được từ .1. Sau khi thêm lại /30, PC-S1 nhận 4/4 phản hồi từ .254 (ảnh Restored).
+\sub{Câu 2 \quad Nếu R2 gộp Sales và IT thành một /24?}
+Trong ảnh Aggregate, nhóm dùng \cmd{ip route 192.168.7.0 255.255.255.0 192.168.7.249}. Sales và IT sẽ khớp /24. Với 192.168.7.130, R2 có hai kết quả khớp là /24 và /26. Theo longest prefix match, /26 thắng nên gói đi qua 192.168.7.254. Với 192.168.7.226, /28 thắng /24 và cũng đi qua R3.
+
+Server /29 và hai đường /30 vẫn cụ thể hơn /24. Vì thế các đích hiện tại vẫn đến được nếu mọi tuyến cụ thể còn hoạt động. Tuy nhiên, nếu mất /26, R2 có thể đẩy gói Marketing về R1, trong khi R1 lại gửi về R2. Cấu hình cuối giữ bốn tuyến riêng để tránh rủi ro này và đáp ứng yêu cầu đủ bảy mạng.
+
+\page{02 \quad DỊCH VỤ}{Cấp phát địa chỉ và phân giải tên}
+\sub{Bốn pool trên DHCP-DNS}
+Mỗi pool bắt đầu ở network cộng 2, dành địa chỉ đầu cho gateway. Trường DNS Server luôn là 192.168.7.242. Địa chỉ cuối bằng địa chỉ đầu cộng số người dùng tối đa trừ một.
+{\small\par\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllllr@{}}
+\toprule Pool & Gateway & Start IP & IP cuối & Subnet mask & Số máy\\\midrule
+Sales & 192.168.7.1 & 192.168.7.2 & 192.168.7.101 & 255.255.255.128 &100\\
+IT & 192.168.7.193 & 192.168.7.194 & 192.168.7.218 & 255.255.255.224 &25\\
+Marketing & 192.168.7.129 & 192.168.7.130 & 192.168.7.179 & 255.255.255.192 &50\\
+HR & 192.168.7.225 & 192.168.7.226 & 192.168.7.237 & 255.255.255.240 &12\\\bottomrule
+\end{tabular*}\par}
+Mỗi IP cuối đều nhỏ hơn broadcast tương ứng. Bốn gateway nằm ngoài các pool. Các địa chỉ PC tĩnh cũ lại nằm trong pool, vì thế cả sáu PC cần chuyển sang DHCP sau khi thử định tuyến.
+\sub{Bản ghi A và dịch vụ HTTP}
+Trên DHCP-DNS, bật DHCP và DNS, tạo bản ghi A cho \textbf{www.nhom7.lab} trỏ tới \textbf{192.168.7.243}. Trên WEB chỉ bật HTTP và lưu bảng thành viên ở \cmd{index.html}. Tắt các dịch vụ thừa trên từng server. Sáu trình duyệt đều hiện ba hàng thành viên trùng trang đầu, tổng đóng góp 100\%.
+\sub{Địa chỉ PC sau DHCP}
+\leases
+Sales thực nhận .3 và .4. Start IP .2 chỉ là đầu dải, không đảm bảo PC-S1 luôn nhận .2. Các địa chỉ ở cột cuối được dùng cho sơ đồ và phần phân tích frame.
+\sub{Phân biệt các bước kiểm tra}
+Trên PC-S1, PC-IT1, PC-M1 và PC-HR1, \cmd{ipconfig /all} cho biết lease, mask, gateway và DNS. Nếu chưa có lease, chạy \cmd{ipconfig /renew}. Lệnh \cmd{nslookup www.nhom7.lab} phải trả về 192.168.7.243 ở phần trả lời. Địa chỉ 192.168.7.242 ở phần Server chỉ là máy trả lời DNS. Sau cùng, mở \url{http://www.nhom7.lab} để kiểm tra cả tên miền và nội dung trang.
+
+\page{02 \quad PHÂN TÍCH}{Từ cổng router đến trình duyệt}
+\sub{Câu 3 \quad Hai cổng router có thể cùng subnet không?}
+Giữ R1 Fa0/0 ở 192.168.7.1/25 và thử cấu hình \cmd{ip address 192.168.7.20 255.255.255.128} trên Fa1/0. Cả hai địa chỉ đều có phần mạng 192.168.7.0/25. IOS từ chối lệnh và báo (ảnh Overlap) \texttt{\% 192.168.7.0 overlaps with FastEthernet0/0}. Hai cổng Layer 3 độc lập nối hai miền quảng bá. Với cùng prefix, router không thể dùng tuyến connected đó để xác định miền nào cần phát ARP cho từng host. Cấu hình đúng của Fa1/0 là 192.168.7.193/27.
+\sub{Câu 4 \quad DHCP Discover đi qua R1 như thế nào?}
+Với một PC mới vào Sales, gói Discover ban đầu chưa có địa chỉ IP nguồn khả dụng. R1 nhận broadcast trên Fa0/0. Relay tạo gói unicast tới DHCP-DNS và ghi IP cổng nhận vào trường \cmd{giaddr}. Ảnh DHCP-R1 cho thấy cùng giao dịch trước và sau relay. Cột UDP ghi cổng theo giao thức.
+\par\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllll@{}}
+\toprule Vị trí & IP nguồn & IP đích & giaddr & UDP\\\midrule
+Trước R1 & 0.0.0.0 & 255.255.255.255 & 0.0.0.0 & $68\to67$\\
+Sau R1 & 192.168.7.1 & 192.168.7.242 & 192.168.7.1 & $67\to67$\\\bottomrule
+\end{tabular*}\par
+Server xác định 192.168.7.1 thuộc Sales /25 nên chọn pool Sales. Cùng một R1, yêu cầu đến từ Fa1/0 có \cmd{giaddr} bằng 192.168.7.193, ứng với IT /27. Trên R3, giá trị 192.168.7.129 và 192.168.7.225 lần lượt chỉ Marketing và HR. Relay nhận Offer rồi chuyển tới client. Request và ACK hoàn tất quá trình cấp lease.
+\sub{Câu 5 \quad Thứ tự giao thức khi mở web}
+Với PC đã có lease và chưa có dữ liệu trong cache, quá trình truy cập gồm các bước sau.
+\begin{enumerate}
+\item \textbf{ARP, tầng liên kết.} PC biết DNS nằm ngoài LAN nên tìm MAC của gateway. ARP không dùng cổng TCP hay UDP. Router có thể phải tra ARP tiếp ở từng mạng ra.
+\item \textbf{DNS, tầng ứng dụng.} Client gửi truy vấn A từ cổng UDP tạm thời đến 192.168.7.242 cổng 53. Phản hồi chứa 192.168.7.243.
+\item \textbf{TCP, tầng vận chuyển.} PC mở kết nối từ cổng tạm thời đến 192.168.7.243 cổng 80 qua SYN, SYN-ACK, ACK.
+\item \textbf{HTTP, tầng ứng dụng.} Trình duyệt gửi GET / và nhận nội dung HTML. IPv4 định tuyến gói ở tầng mạng. Ethernet chuyển frame trên từng chặng. Khi đã có cache, một số bước ARP hoặc DNS có thể không xuất hiện.
+\end{enumerate}

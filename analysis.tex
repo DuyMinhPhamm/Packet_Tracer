@@ -1,0 +1,56 @@
+\page{03 \quad PHÂN TÍCH GÓI TIN}{Ba đường đi của ICMP Echo Request}
+\sub{Điều kiện quan sát}
+Nhóm đối chiếu địa chỉ của từng cổng với kết quả \cmd{ipconfig /all} và dữ liệu thiết bị ở ảnh Ports. Các lệnh làm sạch bảng là \cmd{arp -d} trên PC, \cmd{clear arp-cache} ở chế độ đặc quyền trên router và \cmd{clear mac address-table dynamic} trên switch. Nhóm lọc frame ARP và ICMP trong Simulation, theo dõi sequence của từng Echo Request và tách lần chạy khi cache rỗng khỏi lượt đã có ánh xạ.
+\sub{A \quad PC-S1 đến PC-S2 trong Sales}
+Hai IP cho cùng kết quả 192.168.7.0 khi AND với 255.255.255.128. PC-S1 gửi ARP tới FFFF.FFFF.FFFF để hỏi MAC ứng với 192.168.7.4 của PC-S2. Khi nhận trả lời, PC-S1 dùng 00D0.5865.8E3C của PC-S2 làm đích của frame ICMP. SW1 có thể gửi bản sao ARP broadcast cho R1, nhưng Echo Request unicast không cần R1 định tuyến.
+\sub{B \quad PC-S1 đến PC-IT1 qua R1}
+B1 là đoạn từ PC-S1 qua SW1 vào Fa0/0 của R1. B2 là đoạn từ Fa1/0 của R1 qua SW2 tới PC-IT1. R1 dùng tuyến connected 192.168.7.192/27 khi chuyển gói.
+\sub{C \quad PC-S1 đến PC-M1 qua ba router}
+C1 đi từ PC-S1 qua SW1 tới R1 Fa0/0. C2 nối R1 Fa0/1 với R2 Fa0/0. C3 nối R2 Fa0/1 với R3 Fa0/1. C4 đi từ R3 Fa0/0 qua SW3 tới PC-M1.
+\sub{Các trường của từng frame}
+\hoptable
+{\hopnote\par}
+
+\page{03 \quad GIẢI THÍCH}{ARP, TTL và bảng chuyển tiếp}
+\sub{Câu 1 \quad PC-S1 hỏi MAC của ai?}
+PC-S1 dùng \textbf{mask của chính nó} cho cả hai phép AND. Với hai địa chỉ .3 và .130, octet cuối cho $3\land128=0$ và $130\land128=128$. Hai kết quả thuộc hai mạng khác nhau. PC-S1 vì thế hỏi MAC của 192.168.7.1. IP đích trong gói ICMP vẫn là IP của PC-M1.
+\sub{Câu 2 \quad Vì sao ping đầu có thể mất gói?}
+Để tránh việc \cmd{clear arp-cache} tự làm mới ánh xạ cũ, nhóm tạm tắt rồi bật lại các cổng trên bản thử, đợi mạng ổn định và kiểm tra bảng ARP chỉ còn địa chỉ cục bộ. Ảnh Cold ghi \textbf{bốn cặp ARP hoàn tất} trong lệnh ping đầu. PC-S1 hỏi .1 ở Sales, R1 hỏi .250 trên R1--R2, R2 hỏi .254 trên R2--R3 và R3 hỏi .130 ở Marketing. PC-S1 hỏi .1 hai lần nhưng chỉ có một trả lời, nên có chín bản tin phát từ các đầu cuối và router, không tính bản sao tại switch.
+
+Khi chờ phân giải, router có thể loại gói hoặc việc chờ có thể vượt thời hạn. Ở lượt này cả bốn probe đều hết hạn. Ảnh Progress cho thấy các Echo Request đi xa dần. Khi các ánh xạ đã đủ, lần ping tiếp theo nhận 4/4 phản hồi (ảnh Warm). Bảng C1--C4 dùng một Echo Request đi trọn đường khi cache đã có dữ liệu, không ghép các probe bị mất.
+\sub{Câu 3 \quad TTL trong dòng Reply}
+TTL trong Reply thuộc \textbf{Echo Reply do PC-M1 tạo}. Với TTL khởi tạo 128, R3, R2 và R1 lần lượt giảm còn 127, 126 và 125. Switch không giảm TTL. Công thức dùng TTL khởi tạo ở phía trả lời, không lấy TTL còn lại của Echo Request trừ thêm ba lần.
+\replyresult
+\sub{Câu 4 \quad Cách tracert tìm từng hop}
+Với đích là IP DHCP của PC-M1, PC-S1 lần lượt gửi probe có TTL 1, 2, 3 rồi 4. Router giảm TTL về 0 sẽ loại gói và gửi ICMP Time Exceeded (type 11, code 0). Các phản hồi lần lượt xác định R1, R2 và R3. Với TTL 4, đích nhận được probe và trả Echo Reply (type 0) cho kiểu tracert dùng ICMP. Các switch không hiện thành hop.
+
+Ảnh Trace cho thấy bốn hop lần lượt là 192.168.7.1, 192.168.7.250, 192.168.7.254 và 192.168.7.130. Thời gian phản hồi hiển thị là thời gian khứ hồi của từng probe.
+\traceresult
+
+\page{03 \quad ĐỐI CHIẾU}{Điều gì thay đổi sau mỗi chặng?}
+\sub{Câu 5 \quad SW1 học gì và R2 biết gì?}
+SW1 học MAC nguồn theo cổng nhận. Sau riêng kịch bản C, \cmd{show mac address-table} ghi 0090.2113.E49D của PC-S1 trên Fa0/1 và 0060.47A8.9801 của R1 trên Fa0/24. SW1 không cần biết IP của hai thiết bị. Nếu PC-S2 chưa phát frame sau khi xóa bảng, riêng việc nhận ARP broadcast không làm SW1 học MAC PC-S2.
+
+R2 dùng \cmd{show arp} để xem ánh xạ IP và MAC trên từng liên kết. Các láng giềng cần cho C là R1 tại 192.168.7.249 trên Fa0/0 và R3 tại 192.168.7.254 trên Fa0/1. Ảnh AfterC còn ghi ba IP cục bộ .241, .250 và .253. Frame tới R2 có MAC nguồn của R1 Fa0/1, còn IP nguồn vẫn là PC-S1. Vì PC-S1 ở sau R1, R2 không phát ARP xuyên qua R1 để tìm MAC của PC-S1.
+
+\sub{Câu 6 \quad Hai MAC của R1 trong kịch bản B}
+Ở B1, MAC đích là địa chỉ của Fa0/0, cổng nhận trên R1. Ở B2, MAC nguồn là địa chỉ của Fa1/0, cổng phát trên R1. Hai giao diện Ethernet này có địa chỉ MAC riêng dù cùng thuộc một router.
+\macresult
+\sub{Câu 7 \quad Kết luận theo từng trường}
+\conclusion
+\sub{Tài liệu đối chiếu}
+{\small
+Đề Project 3, \textit{Static Routing, VLSM and IP/MAC Analysis}, phần 1--3 và bảng tiêu chí chấm điểm.
+
+Cisco, \href{https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/12-4/dhcp-12-4-book/config-dhcp-relay-agent.html}{\textit{Configuring the Cisco IOS DHCP Relay Agent}}, phần cấu hình relay và giaddr.
+
+J. F. Kurose và K. W. Ross, \textit{Computer Networking: A Top-Down Approach}, chương 2--6.
+
+IETF, \href{https://www.rfc-editor.org/rfc/rfc826}{RFC 826} (ARP),
+\href{https://www.rfc-editor.org/rfc/rfc1812#section-5.3.1}{RFC 1812, mục 5.3.1} (TTL),
+\href{https://www.rfc-editor.org/rfc/rfc2131#section-4.1}{RFC 2131, mục 4.1} (DHCP),
+\href{https://www.rfc-editor.org/rfc/rfc1542#section-4.1.1}{RFC 1542, mục 4.1.1} (relay) và
+\href{https://www.rfc-editor.org/rfc/rfc792}{RFC 792} (ICMP).
+}
+\input{figures.tex}
+

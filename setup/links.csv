@@ -1,0 +1,16 @@
+﻿Device_A,Port_A,Device_B,Port_B,Cable,Subnet
+R1,Fa0/0,SW1,Fa0/24,Straight-through,Sales
+R1,Fa0/1,R2,Fa0/0,Cross-over,L12
+R1,Fa1/0,SW2,Fa0/24,Straight-through,IT
+R2,Fa0/1,R3,Fa0/1,Cross-over,L23
+R2,Fa1/0,SW5,Fa0/24,Straight-through,Server
+R3,Fa0/0,SW3,Fa0/24,Straight-through,Marketing
+R3,Fa1/0,SW4,Fa0/24,Straight-through,HR
+SW1,Fa0/1,PC-S1,Fa0,Straight-through,Sales
+SW1,Fa0/2,PC-S2,Fa0,Straight-through,Sales
+SW2,Fa0/1,PC-IT1,Fa0,Straight-through,IT
+SW5,Fa0/1,DHCP-DNS,Fa0,Straight-through,Server
+SW5,Fa0/2,WEB,Fa0,Straight-through,Server
+SW3,Fa0/1,PC-M1,Fa0,Straight-through,Marketing
+SW3,Fa0/2,PC-M2,Fa0,Straight-through,Marketing
+SW4,Fa0/1,PC-HR1,Fa0,Straight-through,HR

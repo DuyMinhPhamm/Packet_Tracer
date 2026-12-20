@@ -1,0 +1,85 @@
+!
+version 12.4
+service timestamps log datetime msec
+service timestamps debug datetime msec
+no service password-encryption
+!
+hostname R3
+!
+!
+!
+!
+!
+!
+!
+!
+no ip cef
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface FastEthernet0/0
+ ip address 192.168.7.129 255.255.255.192
+ ip helper-address 192.168.7.242
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/1
+ ip address 192.168.7.254 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface FastEthernet1/0
+ ip address 192.168.7.225 255.255.255.240
+ ip helper-address 192.168.7.242
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+ip route 192.168.7.0 255.255.255.128 192.168.7.253 
+ip route 192.168.7.192 255.255.255.224 192.168.7.253 
+ip route 192.168.7.240 255.255.255.248 192.168.7.253 
+ip route 192.168.7.248 255.255.255.252 192.168.7.253 
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
+

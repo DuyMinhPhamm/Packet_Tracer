@@ -1,0 +1,6 @@
+* text=auto
+*.pkt binary
+*.zip binary
+*.pdf binary
+*.jpg binary
+*/Config/*.txt -text

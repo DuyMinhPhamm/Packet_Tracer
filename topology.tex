@@ -1,0 +1,50 @@
+\page{01 \quad BẢN VẼ THIẾT KẾ}{Sơ đồ cổng và địa chỉ mạng}
+{\small\textbf{Giai đoạn IP tĩnh.} Bản vẽ dưới đây thể hiện sơ đồ trước khi chuyển sáu PC sang DHCP. Mỗi nhóm thiết bị phía dưới nối tới một cổng riêng của router. Hai đường nét đứt là cáp chéo. Các đường liền là cáp thẳng.}
+\begin{center}
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,
+every node/.style={font=\sffamily\footnotesize,align=center},
+router/.style={fill=ink,text=white,minimum width=2.45cm,minimum height=1.1cm,rounded corners=3pt},
+lan/.style={fill=mist,text=ink,minimum width=3.14cm,minimum height=1.32cm,rounded corners=3pt},
+sw/.style={fill=sea,text=white,minimum width=2.75cm,minimum height=.93cm,rounded corners=3pt},
+pc/.style={fill=white,draw=sea,text=ink,minimum width=2.76cm,minimum height=1.15cm,rounded corners=3pt},
+wire/.style={line width=.85pt,draw=sea},link/.style={line width=1.15pt,dashed,draw=ink}]
+\draw[link] (1.7,0)--(8.5,0)--(15.3,0);
+\node[text=sea] at (5.1,1.3){\bfseries R1--R2\\192.168.7.248/30};
+\node[text=sea] at (11.9,1.3){\bfseries R2--R3\\192.168.7.252/30};
+\node[text=ink] at (4.02,.45){Fa0/1\\192.168.7.249};
+\node[text=ink] at (6.18,.45){Fa0/0\\192.168.7.250};
+\node[text=ink] at (10.82,.45){Fa0/1\\192.168.7.253};
+\node[text=ink] at (12.98,.45){Fa0/1\\192.168.7.254};
+\draw[wire] (1.7,0)--(1.7,-1.15)-|(0,-4.7) (1.7,-1.15)-|(3.4,-4.7)
+ (8.5,0)--(8.5,-1.15)-|(6.8,-4.7)
+ (15.3,0)--(15.3,-1.15)-|(10.2,-4.7) (15.3,-1.15)-|(13.6,-4.7);
+\node[router] at (1.7,0){\textbf{R1}\\2811};
+\node[router] at (8.5,0){\textbf{R2}\\2811};
+\node[router] at (15.3,0){\textbf{R3}\\2811};
+\foreach \x/\id/\name/\prefix/\port/\gateway/\host/\last in {
+0/1/Sales/0/0/1/PC-S1/10,
+3.4/2/IT/192/1/193/PC-IT1/202,
+6.8/5/Server/240/1/241/DHCP-DNS/242,
+10.2/3/Marketing/128/0/129/PC-M1/138,
+13.6/4/HR/224/1/225/PC-HR1/234}{
+\pgfmathtruncatemacro{\bits}{ifthenelse(\id==1,25,ifthenelse(\id==2,27,ifthenelse(\id==5,29,ifthenelse(\id==3,26,28))))}
+\node[fill=white] at (\x,-1.93){Fa\port/0\\192.168.7.\gateway};
+\node[lan] at (\x,-3.17){\textbf{\name}\\192.168.7.\prefix/\bits};
+\node[fill=white] at (\x,-4.25){Fa0/24};
+\draw[wire] (\x,-5)--(\x,-7.57);
+\node[sw] at (\x,-5){\textbf{SW\id} · 2960};
+\node[fill=white] at (\x,-6.18){Fa0/1\\$\downarrow$\\Fa0};
+\node[pc] at (\x,-7.57){\textbf{\host}\\192.168.7.\last};
+}
+\foreach \x/\host/\last in {0/PC-S2/11,6.8/WEB/243,10.2/PC-M2/139}{
+\draw[wire] (\x+1,-5.47)--(\x+1.49,-5.97)--(\x+1.49,-9.05)-|(\x,-10.25);
+\node[fill=white] at (\x+.28,-9.05){Fa0/2 $\to$ Fa0};
+\node[pc] at (\x,-10.25){\textbf{\host}\\192.168.7.\last};
+}
+\end{tikzpicture}}
+\end{center}
+\sub{Đọc sơ đồ theo đường đi của gói}
+\textbf{Từ Sales tới IT.} Khi đích là 192.168.7.202, PC-S1 chọn gateway 192.168.7.1. R1 đưa gói ra Fa1/0 trên LAN IT. Liên kết R1--R2 không tham gia đường đi này.
+
+\textbf{Từ HR tới WEB.} PC-HR1 dùng gateway 192.168.7.225 của R3. R3 chuyển tới 192.168.7.253 trên R2. R2 phát frame ra Fa1/0 tới WEB qua SW5. Ở chiều về, WEB gửi qua 192.168.7.241.
+

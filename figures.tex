@@ -1,0 +1,356 @@
+\page{PHỤ LỤC \quad MINH CHỨNG TRÊN PACKET TRACER}{Sơ đồ sau DHCP và địa chỉ các cổng}
+\par{\centering
+\begin{tikzpicture}[x=0.151327mm,y=-0.151327mm]
+\clip (0,126) rectangle (1130,619);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=232.4389mm]{evidence/Topology.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (296,141) rectangle (421,164);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (655,141) rectangle (782,164);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (257,211) rectangle (369,234);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (421,212) rectangle (531,234);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (607,211) rectangle (717,234);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (766,211) rectangle (877,234);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (4,247) rectangle (120,279);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (338,287) rectangle (448,320);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (581,234) rectangle (712,267);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (636,314) rectangle (783,348);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (1005,258) rectangle (1121,294);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (4,580) rectangle (78,606);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (111,580) rectangle (185,606);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (290,580) rectangle (364,606);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (470,580) rectangle (544,606);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (578,580) rectangle (652,606);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (701,580) rectangle (775,606);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (809,580) rectangle (883,606);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (988,580) rectangle (1062,606);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}Topology}\quad Hai đường /30 ở trên, năm LAN ở giữa và tám IP đầu cuối ở dưới. Nhãn IP của máy trạm là lease thực nhận.\par}\medskip
+\par{\centering
+\begin{tikzpicture}[x=0.425339mm,y=-0.425339mm]
+\clip (3,243) rectangle (282,464);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=205.0136mm]{evidence/Ports.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (7,255) rectangle (230,351);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (7,352) rectangle (258,461);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}Ports}\quad Đối chiếu IP và MAC ở sáu PC, hai server và chín cổng router. Ba cổng của mỗi router được liệt kê theo thứ tự Fa0/0, Fa0/1 và Fa1/0.\par}\medskip
+\boxinfo{\textbf{Cách đọc ảnh.} Khung đỏ đánh dấu trường cần kiểm tra. Ảnh CLI và Web Browser được chụp trên thiết bị. Các ảnh nền trắng chữ nhỏ trích từ cửa sổ Debug của Packet Tracer. Nhóm thu đầu ra lệnh từ sự kiện \cmd{outputWritten} và đọc trường PDU trong Simulation bằng \cmd{getInFrame()} và \cmd{getOutFrame()}.}
+\page{PHỤ LỤC \quad MINH CHỨNG TRÊN PACKET TRACER}{Cổng và bảng định tuyến của R1, R2}
+\par{\centering
+\begin{tikzpicture}[x=0.267477mm,y=-0.267477mm]
+\clip (14,300) rectangle (563,629);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=187.7690mm]{evidence/R1.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (20,326) rectangle (510,365);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (20,481) rectangle (243,499);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (20,506) rectangle (438,606);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}R1}\quad Ba cổng FastEthernet đều up/up. Không đặt gateway mặc định. Bảy dòng định tuyến gồm ba C và bốn S.\par}\medskip
+\par{\centering
+\begin{tikzpicture}[x=0.267477mm,y=-0.267477mm]
+\clip (14,300) rectangle (563,629);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=187.7690mm]{evidence/R2.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (20,326) rectangle (510,365);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (20,481) rectangle (243,499);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (20,506) rectangle (438,606);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}R2}\quad Ba cổng FastEthernet đều up/up. Không đặt gateway mặc định. Bảy dòng định tuyến gồm ba C và bốn S.\par}\medskip
+\page{PHỤ LỤC \quad MINH CHỨNG TRÊN PACKET TRACER}{R3 và kết quả ping của sáu PC}
+\par{\centering
+\begin{tikzpicture}[x=0.267477mm,y=-0.267477mm]
+\clip (14,300) rectangle (563,629);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=187.7690mm]{evidence/R3.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (20,326) rectangle (510,365);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (20,481) rectangle (243,499);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (20,506) rectangle (438,606);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}R3}\quad Ba cổng FastEthernet đều up/up. Không đặt gateway mặc định. Bảy dòng định tuyến gồm ba C và bốn S.\par}\medskip
+\par{\centering
+\begin{tikzpicture}[x=0.430000mm,y=-0.430000mm]
+\clip (4,364) rectangle (355,464);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=207.2600mm]{evidence/PingStatic.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (7,387) rectangle (312,461);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}PingStatic}\quad Giai đoạn IP tĩnh. Mỗi hàng liệt kê bảy đích theo octet cuối và số Echo Reply tích lũy qua các lần thử. Chẳng hạn, trên PC-S1, khóa 11 chỉ PC-S2 ở 192.168.7.11.\par}\medskip
+\par{\centering
+\begin{tikzpicture}[x=0.430000mm,y=-0.430000mm]
+\clip (4,364) rectangle (355,464);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=207.2600mm]{evidence/PingDHCP.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (7,387) rectangle (312,461);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}PingDHCP}\quad Sau DHCP, cả 42 hướng đều có phản hồi. IP của PC-S2 đã chuyển từ .11 sang .4. Hai server giữ nguyên .242 và .243.\par}\medskip
+\page{PHỤ LỤC \quad MINH CHỨNG TRÊN PACKET TRACER}{Thử bỏ và khôi phục tuyến /30}
+\par{\centering
+\begin{tikzpicture}[x=0.403670mm,y=-0.403670mm]
+\clip (5,243) rectangle (371,461);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=194.5688mm]{evidence/Missing.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (9,266) rectangle (335,282);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (9,324) rectangle (238,344);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (9,349) rectangle (269,402);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (20,422) rectangle (289,439);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}Missing}\quad Tạm bỏ tuyến tới 192.168.7.252/30 ở R1. Khi PC-S1 ping .254, gateway .1 báo không đến được đích. Tỉ lệ mất gói là 100\%.\par}\medskip
+\par{\centering
+\begin{tikzpicture}[x=0.346429mm,y=-0.346429mm]
+\clip (4,182) rectangle (350,462);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=166.9786mm]{evidence/Restored.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (7,206) rectangle (316,257);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (7,278) rectangle (129,296);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (7,325) rectangle (289,378);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (18,399) rectangle (282,416);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}Restored}\quad Khi đã khôi phục /30, .254 trả lời đủ bốn lần. Phần trên ảnh ghi thao tác phục hồi hai tuyến riêng của R2 sau bài thử gộp mạng.\par}\medskip
+\page{PHỤ LỤC \quad MINH CHỨNG TRÊN PACKET TRACER}{Kiểm tra prefix và địa chỉ chồng lấn}
+\par{\centering
+\begin{tikzpicture}[x=0.313609mm,y=-0.313609mm]
+\clip (4,124) rectangle (373,462);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=151.1598mm]{evidence/Aggregate.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (8,149) rectangle (343,190);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (7,362) rectangle (275,400);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}Aggregate}\quad Khi thay hai tuyến bằng /24, bảng R2 vẫn giữ /26 và /28 qua .254. Hai prefix này dài hơn /24 qua .249.\par}\medskip
+\par{\centering
+\begin{tikzpicture}[x=0.475000mm,y=-0.475000mm]
+\clip (5,313) rectangle (365,462);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=228.9500mm]{evidence/Overlap.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (7,337) rectangle (294,365);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (7,399) rectangle (354,437);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}Overlap}\quad R1 từ chối .20/25 vì trùng mạng Fa0/0. Sau lỗi, Fa1/0 vẫn giữ 192.168.7.193 và ở trạng thái up/up.\par}\medskip
+\page{PHỤ LỤC \quad MINH CHỨNG TRÊN PACKET TRACER}{DHCP tập trung và chuyển tiếp Discover}
+\par{\centering
+\begin{tikzpicture}[x=0.166342mm,y=-0.166342mm]
+\clip (143,331) rectangle (1171,527);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=255.5019mm]{evidence/Pools.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (150,381) rectangle (247,497);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (397,381) rectangle (821,497);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (908,381) rectangle (1115,497);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}Pools}\quad Bốn pool phục vụ Sales, IT, Marketing và HR. Tất cả dùng DNS .242. Mỗi pool bắt đầu ngay sau gateway của LAN tương ứng. Dòng serverPool mặc định của phần mềm không dùng cho bốn LAN này.\par}\medskip
+\par{\centering
+\begin{tikzpicture}[x=0.458445mm,y=-0.458445mm]
+\clip (5,351) rectangle (378,403);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=220.9705mm]{evidence/DHCP-R1.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (10,349) rectangle (231,364);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (186,363) rectangle (328,376);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (10,376) rectangle (233,389);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (186,389) rectangle (330,402);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}DHCP-R1}\quad Cùng Transaction ID tại R1, sự kiện 5. Dòng in có giaddr 0.0.0.0 và IP đích broadcast. Dòng out có giaddr 192.168.7.1, IP nguồn .1 và đích .242.\par}\medskip
+\sub{Đối chiếu relay với cấu hình đã xuất}
+\textbf{R1.txt}
+\begin{Verbatim}[fontsize=\small]
+interface FastEthernet0/0
+ ip address 192.168.7.1 255.255.255.128
+ ip helper-address 192.168.7.242
+interface FastEthernet1/0
+ ip address 192.168.7.193 255.255.255.224
+ ip helper-address 192.168.7.242
+\end{Verbatim}
+\textbf{R3.txt}
+\begin{Verbatim}[fontsize=\small]
+interface FastEthernet0/0
+ ip address 192.168.7.129 255.255.255.192
+ ip helper-address 192.168.7.242
+interface FastEthernet1/0
+ ip address 192.168.7.225 255.255.255.240
+ ip helper-address 192.168.7.242
+\end{Verbatim}
+\page{PHỤ LỤC \quad MINH CHỨNG TRÊN PACKET TRACER}{Kiểm tra dịch vụ tại Sales}
+\par{\centering
+\begin{tikzpicture}[x=0.326648mm,y=-0.326648mm]
+\clip (3,112) rectangle (387,461);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=157.4441mm]{evidence/Sales.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (13,218) rectangle (237,244);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (13,244) rectangle (231,281);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (13,301) rectangle (218,331);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (6,337) rectangle (176,354);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (7,401) rectangle (151,439);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}Sales}\quad PC-S1 nhận 192.168.7.3, gateway 192.168.7.1 và DNS .242. Truy vấn \cmd{nslookup www.nhom7.lab} trả về địa chỉ máy chủ WEB là 192.168.7.243.\par}\medskip
+\par{\centering
+\begin{tikzpicture}[x=0.254019mm,y=-0.254019mm]
+\clip (5,2) rectangle (518,313);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=178.3215mm]{evidence/WebSales.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (104,96) rectangle (226,119);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (215,157) rectangle (486,284);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}WebSales}\quad Trình duyệt trên PC-S1 tải trang qua tên miền. Bảng kết quả ghi đủ ba MSSV, họ tên và tỉ lệ đóng góp.\par}\medskip
+\page{PHỤ LỤC \quad MINH CHỨNG TRÊN PACKET TRACER}{Kiểm tra dịch vụ tại IT}
+\par{\centering
+\begin{tikzpicture}[x=0.326648mm,y=-0.326648mm]
+\clip (3,112) rectangle (387,461);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=157.4441mm]{evidence/IT.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (13,218) rectangle (237,244);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (13,244) rectangle (231,281);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (13,301) rectangle (218,331);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (6,337) rectangle (176,354);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (7,401) rectangle (151,439);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}IT}\quad PC-IT1 nhận 192.168.7.194, gateway 192.168.7.193 và DNS .242. Truy vấn \cmd{nslookup www.nhom7.lab} trả về địa chỉ máy chủ WEB là 192.168.7.243.\par}\medskip
+\par{\centering
+\begin{tikzpicture}[x=0.254019mm,y=-0.254019mm]
+\clip (5,2) rectangle (518,313);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=178.3215mm]{evidence/WebIT.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (104,96) rectangle (226,119);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (215,157) rectangle (486,284);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}WebIT}\quad Trình duyệt trên PC-IT1 tải trang qua tên miền. Bảng kết quả ghi đủ ba MSSV, họ tên và tỉ lệ đóng góp.\par}\medskip
+\page{PHỤ LỤC \quad MINH CHỨNG TRÊN PACKET TRACER}{Kiểm tra dịch vụ tại Marketing}
+\par{\centering
+\begin{tikzpicture}[x=0.326648mm,y=-0.326648mm]
+\clip (3,112) rectangle (387,461);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=157.4441mm]{evidence/Marketing.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (13,218) rectangle (237,244);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (13,244) rectangle (231,281);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (13,301) rectangle (218,331);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (6,337) rectangle (176,354);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (7,401) rectangle (151,439);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}Marketing}\quad PC-M1 nhận 192.168.7.130, gateway 192.168.7.129 và DNS .242. Truy vấn \cmd{nslookup www.nhom7.lab} trả về địa chỉ máy chủ WEB là 192.168.7.243.\par}\medskip
+\par{\centering
+\begin{tikzpicture}[x=0.254019mm,y=-0.254019mm]
+\clip (5,2) rectangle (518,313);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=178.3215mm]{evidence/WebMarketing.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (104,96) rectangle (226,119);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (215,157) rectangle (486,284);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}WebMarketing}\quad Trình duyệt trên PC-M1 tải trang qua tên miền. Bảng kết quả ghi đủ ba MSSV, họ tên và tỉ lệ đóng góp.\par}\medskip
+\page{PHỤ LỤC \quad MINH CHỨNG TRÊN PACKET TRACER}{Kiểm tra dịch vụ tại HR}
+\par{\centering
+\begin{tikzpicture}[x=0.326648mm,y=-0.326648mm]
+\clip (3,112) rectangle (387,461);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=157.4441mm]{evidence/HR.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (13,218) rectangle (237,244);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (13,244) rectangle (231,281);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (13,301) rectangle (218,331);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (6,337) rectangle (176,354);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (7,401) rectangle (151,439);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}HR}\quad PC-HR1 nhận 192.168.7.226, gateway 192.168.7.225 và DNS .242. Truy vấn \cmd{nslookup www.nhom7.lab} trả về địa chỉ máy chủ WEB là 192.168.7.243.\par}\medskip
+\par{\centering
+\begin{tikzpicture}[x=0.254019mm,y=-0.254019mm]
+\clip (5,2) rectangle (518,313);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=178.3215mm]{evidence/WebHR.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (104,96) rectangle (226,119);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (215,157) rectangle (486,284);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}WebHR}\quad Trình duyệt trên PC-HR1 tải trang qua tên miền. Bảng kết quả ghi đủ ba MSSV, họ tên và tỉ lệ đóng góp.\par}\medskip
+\page{PHỤ LỤC \quad MINH CHỨNG TRÊN PACKET TRACER}{A và B · Cùng LAN và qua một router}
+\par{\centering
+\begin{tikzpicture}[x=0.441860mm,y=-0.441860mm]
+\clip (4,314) rectangle (391,462);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=212.9767mm]{evidence/CaseA.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (8,315) rectangle (244,341);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (8,350) rectangle (181,366);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (8,398) rectangle (181,412);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (186,350) rectangle (374,364);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (186,398) rectangle (374,412);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}CaseA}\quad A, sequence 73. ARP op 1 hỏi .4, op 2 trả lời. So sánh hai phía SW1, cặp MAC, cặp IP và TTL đều giữ nguyên. PC-S2 nhận Echo Request và phát Echo Reply.\par}\medskip
+\par{\centering
+\begin{tikzpicture}[x=0.439589mm,y=-0.439589mm]
+\clip (4,217) rectangle (393,364);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=211.8817mm]{evidence/CaseB.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (7,266) rectangle (181,292);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (7,315) rectangle (181,342);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (184,278) rectangle (325,292);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (184,326) rectangle (325,342);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (328,278) rectangle (380,292);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (328,326) rectangle (380,342);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}CaseB}\quad B, sequence 77. Hai hàng được đánh dấu lần lượt là frame phát từ PC-S1 và frame ra khỏi R1. IP giữ nguyên, MAC thay đổi và TTL giảm từ 128 xuống 127.\par}\medskip
+\boxinfo{Trong mỗi cặp dòng, dòng đầu cho biết chỉ số sự kiện, thiết bị, hướng và sequence. Dòng kế tiếp ghi MAC nguồn và đích, IP nguồn và đích rồi đến TTL. Giá trị ICMP 8 là Echo Request, ICMP 0 là Echo Reply.}
+\page{PHỤ LỤC \quad MINH CHỨNG TRÊN PACKET TRACER}{C · Phân giải bốn địa chỉ chặng kế}
+\par{\centering
+\begin{tikzpicture}[x=0.381295mm,y=-0.381295mm]
+\clip (3,182) rectangle (315,460);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=183.7842mm]{evidence/Cold.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (7,183) rectangle (260,219);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (7,219) rectangle (260,243);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (7,243) rectangle (260,268);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (7,268) rectangle (260,294);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (8,349) rectangle (283,439);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}Cold}\quad Lần chạy từ bảng ARP trống. Op 1 là yêu cầu, op 2 là trả lời. Bốn cặp hoàn tất lần lượt ứng với .1, .250, .254 và .130. Yêu cầu tìm .1 xuất hiện hai lần.\par}\medskip
+\par{\centering
+\begin{tikzpicture}[x=0.378378mm,y=-0.378378mm]
+\clip (3,242) rectangle (390,464);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=182.3784mm]{evidence/Progress.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (6,243) rectangle (381,294);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (6,340) rectangle (381,366);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (6,436) rectangle (381,461);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}Progress}\quad Khi cache chưa đủ, sequence 110 đi qua SW1, sequence 111 ra được khỏi R1, sequence 112 ra được khỏi R2. Các dòng này chỉ tính frame đi ra.\par}\medskip
+\page{PHỤ LỤC \quad MINH CHỨNG TRÊN PACKET TRACER}{C · Đường đi, ping và tracert}
+\par{\centering
+\begin{tikzpicture}[x=0.400000mm,y=-0.400000mm]
+\clip (4,215) rectangle (391,365);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=192.8000mm]{evidence/CaseC.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (8,230) rectangle (182,244);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (8,278) rectangle (182,292);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (8,302) rectangle (182,316);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (8,326) rectangle (182,340);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (185,230) rectangle (328,244);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (185,278) rectangle (328,292);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (185,302) rectangle (328,316);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (185,326) rectangle (328,340);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (329,230) rectangle (381,244);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (329,278) rectangle (381,292);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (329,302) rectangle (381,316);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (329,326) rectangle (381,340);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}CaseC}\quad Echo Request đầu tiên của lượt đã có ánh xạ, sequence 81. Bốn dòng đóng khung là C1 đến C4. SW1 và SW3 không giảm TTL.\par}\medskip
+\par{\centering
+\begin{tikzpicture}[x=0.351852mm,y=-0.351852mm]
+\clip (3,280) rectangle (318,442);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=169.5926mm]{evidence/Warm.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (6,326) rectangle (280,378);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (17,399) rectangle (280,415);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}Warm}\quad Ping lại trong Realtime nhận đủ bốn phản hồi. Cả bốn dòng đều ghi TTL 125.\par}\medskip
+\par{\centering
+\begin{tikzpicture}[x=0.417266mm,y=-0.417266mm]
+\clip (4,306) rectangle (302,445);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=201.1223mm]{evidence/Trace.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (8,314) rectangle (206,332);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (155,361) rectangle (233,416);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}Trace}\quad PC-S1 dùng tracert tới PC-M1. Ba router trả lời trước khi probe có TTL 4 tới đích.\par}\medskip
+\page{PHỤ LỤC \quad MINH CHỨNG TRÊN PACKET TRACER}{Bảng MAC của SW1 và ARP của R2}
+\par{\centering
+\begin{tikzpicture}[x=0.439589mm,y=-0.439589mm]
+\clip (5,258) rectangle (394,462);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=211.8817mm]{evidence/AfterC.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (12,337) rectangle (231,366);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (9,399) rectangle (373,412);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (9,435) rectangle (373,448);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}AfterC}\quad Hai bản ghi động của SW1 nằm ở Fa0/24 và Fa0/1. Trên R2, hai dòng có tuổi bằng 0 chỉ R1 và R3. Ba dòng có dấu gạch ngang chỉ cổng của chính R2.\par}\medskip
+\sub{Đối chiếu với bảng C1--C4}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule Thiết bị & Địa chỉ học được & Cổng & Vị trí trong frame\\\midrule
+SW1 & 0090.2113.E49D & Fa0/1 & MAC nguồn C1\\
+SW1 & 0060.47A8.9801 & Fa0/24 & MAC đích C1\\
+R2 & .249 / 0060.47A8.9802 & Fa0/0 & MAC nguồn C2\\
+R2 & .254 / 0002.4A22.AB02 & Fa0/1 & MAC đích C3\\\bottomrule
+\end{tabular*}\par
+\sub{Tại sao R2 vẫn chuyển được gói về PC-S1?}
+R2 tra IP 192.168.7.3 trong bảng định tuyến và tìm thấy mạng Sales /25 qua 192.168.7.249. Bảng ARP đã có MAC của .249 nên R2 gửi được frame tới R1. R1 mới là router phát frame cuối cùng vào Sales.
+\boxinfo{Cùng một gói IPv4 có thể nằm trong nhiều frame khác nhau. Để kiểm tra một chặng, hãy tìm cổng ra bằng prefix dài nhất, rồi tra MAC của chặng kế trên chính mạng của cổng đó.}
+\page{PHỤ LỤC \quad MINH CHỨNG TRÊN PACKET TRACER}{Kiểm tra sau khi mở lại Lab.pkt}
+Nhóm mở lại tệp đã lưu, đợi các cổng switch chuyển sang trạng thái chuyển tiếp và các PC nhận lại DHCP. Hai máy còn lại của Sales và Marketing cũng truy cập được cùng tên miền. Như vậy cả sáu PC đều đã hiển thị bảng thành viên.
+\par{\centering
+\begin{tikzpicture}[x=0.258065mm,y=-0.258065mm]
+\clip (6,1) rectangle (520,311);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=181.1613mm]{evidence/WebS2.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (104,96) rectangle (226,119);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (215,157) rectangle (486,284);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}WebS2}\quad PC-S2 hiển thị đủ ba hàng khi mở www.nhom7.lab sau khi nạp lại tệp.\par}\medskip
+\par{\centering
+\begin{tikzpicture}[x=0.258065mm,y=-0.258065mm]
+\clip (6,1) rectangle (520,311);
+\node[inner sep=0pt,anchor=north west] at (0,0) {\includegraphics[width=181.1613mm]{evidence/WebM2.jpg}};
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (104,96) rectangle (226,119);
+\draw[rounded corners=1pt,line width=.9pt,draw=red!85!black,fill=yellow,fill opacity=.12] (215,157) rectangle (486,284);
+\end{tikzpicture}\par}
+{\small\textbf{\color{sea}WebM2}\quad PC-M2 hiển thị đủ ba hàng khi mở www.nhom7.lab sau khi nạp lại tệp.\par}\medskip
+\boxinfo{Nếu vừa mở tệp và thấy đèn màu cam, hãy chờ switch ổn định hoặc dùng Fast Forward Time (Alt+D). Dùng \cmd{ipconfig /all} để kiểm tra gateway và DNS trước khi thử truy cập.}

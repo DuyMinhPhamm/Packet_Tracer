@@ -1,0 +1,45 @@
+\newcommand{\minh}{33,34\%}
+\newcommand{\longpc}{33,33\%}
+\newcommand{\kiet}{33,33\%}
+\newcommand{\contributionnote}{}
+\newcommand{\status}{Cisco Packet Tracer 9.2.0}
+\newcommand{\statusnote}{\boxinfo{\textbf{Kết quả.} Cả 42 hướng ping đều có phản hồi ở hai giai đoạn. Bốn LAN truy cập được trang thành viên bằng tên miền. Từ Sales tới Marketing, TTL giảm từ 128 còn 125.}}
+\newcommand{\pingtable}{%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule Nguồn & PC-S2 & PC-IT1 & PC-M1 & PC-HR1 & DHCP-DNS & WEB\\\midrule
+PC-S1 & OK & OK & OK & OK & OK & OK\\
+PC-IT1 & --- & --- & OK & OK & OK & OK\\
+PC-M2 & --- & --- & --- & OK & OK & OK\\
+PC-HR1 & --- & --- & --- & --- & OK & OK\\\bottomrule
+\end{tabular*}\par}
+\newcommand{\leases}{%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule Thiết bị & Pool & Nếu cấp từ đầu dải & IP thực nhận\\\midrule
+PC-S1 & Sales &192.168.7.2 & 192.168.7.3\\
+PC-S2 & Sales &192.168.7.3 & 192.168.7.4\\
+PC-IT1 & IT &192.168.7.194 & 192.168.7.194\\
+PC-M1 & Marketing &192.168.7.130 & 192.168.7.130\\
+PC-M2 & Marketing &192.168.7.131 & 192.168.7.131\\
+PC-HR1 & HR &192.168.7.226 & 192.168.7.226\\\bottomrule
+\end{tabular*}\par}
+\newcommand{\hoptable}{%
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllllr@{}}
+\toprule Đoạn & MAC nguồn & MAC đích & IP nguồn & IP đích & TTL\\\midrule
+A1 & 0090.2113.E49D & 00D0.5865.8E3C & 192.168.7.3 & 192.168.7.4 & 128\\\midrule
+B1 & 0090.2113.E49D & 0060.47A8.9801 & 192.168.7.3 & 192.168.7.194 & 128\\
+B2 & 00E0.B00E.576C & 0090.2174.3E65 & 192.168.7.3 & 192.168.7.194 & 127\\\midrule
+C1 & 0090.2113.E49D & 0060.47A8.9801 & 192.168.7.3 & 192.168.7.130 & 128\\
+C2 & 0060.47A8.9802 & 0001.43D1.D101 & 192.168.7.3 & 192.168.7.130 & 127\\
+C3 & 0001.43D1.D102 & 0002.4A22.AB02 & 192.168.7.3 & 192.168.7.130 & 126\\
+C4 & 0002.4A22.AB01 & 0002.1616.4BC4 & 192.168.7.3 & 192.168.7.130 & 125\\\bottomrule
+\end{tabular*}}\par}
+\newcommand{\hopnote}{\small Nguồn số liệu là các frame Echo Request (ICMP type 8) trong Simulation. Mỗi nhóm dòng theo cùng một sequence. Xem ảnh CaseA, CaseB và CaseC ở phụ lục.}
+\newcommand{\replyresult}{Ảnh Trace ghi nhận TTL 125 tại PC-S1, khớp ba lần giảm.}
+\newcommand{\traceresult}{}
+\newcommand{\macresult}{B1 ghi \textbf{0060.47A8.9801}, còn B2 ghi \textbf{00E0.B00E.576C}.}
+\newcommand{\conclusion}{
+\textbf{Qua switch.} Ở A1, frame vào và ra SW1 đều có MAC 0090.2113.E49D đến 00D0.5865.8E3C, IP .3 đến .4 và TTL 128. Ở C4, SW3 cũng giữ nguyên hai MAC của R3 và PC-M1, cặp IP .3 đến .130 và TTL 125. Switch tra MAC đích để chọn cổng, không định tuyến gói IPv4.
+
+\textbf{Qua router.} Hai cột IP của B1 và B2 giữ nguyên .3 và .194. Từ C1 tới C4, chúng giữ nguyên .3 và .130 vì mạng không dùng NAT. Ngược lại, MAC nguồn ở C1 là 0090.2113.E49D và MAC đích là 0060.47A8.9801. Sang C2, R1 đóng frame mới với nguồn 0060.47A8.9802 và đích 0001.43D1.D101. C3 và C4 tiếp tục đổi cả hai MAC theo cổng phát và chặng kế tiếp.
+
+\textbf{TTL.} B1 có TTL 128 và B2 có TTL 127 vì chỉ R1 chuyển tiếp. C1 đến C4 lần lượt ghi 128, 127, 126, 125. Mỗi router trừ một để giới hạn thời gian gói có thể lưu chuyển khi có vòng lặp.}
